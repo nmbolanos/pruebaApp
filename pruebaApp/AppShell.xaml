@@ -1,0 +1,14 @@
+<Shell
+    x:Class="pruebaApp.AppShell"
+    xmlns:views="clr-namespace:pruebaApp.Views"
+    Title="Pedidos de Ropa"
+    Shell.BackgroundColor="{StaticResource Primary}"
+    Shell.ForegroundColor="{StaticResource White}"
+    Shell.TitleColor="{StaticResource White}">
+
+    <ShellContent
+        Title="Pedidos"
+        ContentTemplate="{DataTemplate views:PedidosPage}"
+        Route="PedidosPage" />
+
+</Shell>

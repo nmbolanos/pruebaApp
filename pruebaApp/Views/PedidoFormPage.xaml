@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="pruebaApp.Views.PedidoFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:pruebaApp.Models"
+    Title="Registro de Pedido"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="14" Spacing="14">
+
+                <!-- Sección Maestro: Datos del Pedido -->
+                <Border
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderGray}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            x:Name="CabeceraFormLabel"
+                            Text="Datos del Pedido"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource PrimaryDark}" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                Text="Cliente *"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextSecondary}" />
+                            <Border
+                                BackgroundColor="{StaticResource PageBackground}"
+                                Stroke="{StaticResource BorderGray}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                                <Entry
+                                    x:Name="ClienteEntry"
+                                    Placeholder="Nombre completo del cliente"
+                                    PlaceholderColor="{StaticResource TextSecondary}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                Text="Fecha del Pedido"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextSecondary}" />
+                            <Border
+                                BackgroundColor="{StaticResource PageBackground}"
+                                Stroke="{StaticResource BorderGray}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                                <DatePicker
+                                    x:Name="FechaPicker"
+                                    Format="dd/MM/yyyy"
+                                    TextColor="{StaticResource TextPrimary}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Sección Detalle: Agregar Producto de Ropa -->
+                <Border
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderGray}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Agregar Producto de Ropa"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource PrimaryDark}" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                Text="Prenda / Producto *"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextSecondary}" />
+                            <Border
+                                BackgroundColor="{StaticResource PageBackground}"
+                                Stroke="{StaticResource BorderGray}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                                <Entry
+                                    x:Name="ProductoEntry"
+                                    Placeholder="Ej. Camisa Polo, Pantalón Jean, Chaqueta..."
+                                    PlaceholderColor="{StaticResource TextSecondary}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label
+                                    Text="Cantidad *"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource TextSecondary}" />
+                                <Border
+                                    BackgroundColor="{StaticResource PageBackground}"
+                                    Stroke="{StaticResource BorderGray}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="8,2">
+                                    <Entry
+                                        x:Name="CantidadEntry"
+                                        Keyboard="Numeric"
+                                        Placeholder="1"
+                                        PlaceholderColor="{StaticResource TextSecondary}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        BackgroundColor="Transparent"
+                                        TextChanged="OnProductoCalculoTextChanged" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label
+                                    Text="Precio Unitario ($) *"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource TextSecondary}" />
+                                <Border
+                                    BackgroundColor="{StaticResource PageBackground}"
+                                    Stroke="{StaticResource BorderGray}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="8,2">
+                                    <Entry
+                                        x:Name="PrecioEntry"
+                                        Keyboard="Numeric"
+                                        Placeholder="0.00"
+                                        PlaceholderColor="{StaticResource TextSecondary}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        BackgroundColor="Transparent"
+                                        TextChanged="OnProductoCalculoTextChanged" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Label
+                                Grid.Column="0"
+                                x:Name="SubtotalPreviewLabel"
+                                Text="Subtotal: $0.00"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center"
+                                TextColor="{StaticResource Primary}" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="+ Agregar Producto"
+                                FontSize="14"
+                                BackgroundColor="{StaticResource Secondary}"
+                                TextColor="{StaticResource PrimaryDark}"
+                                CornerRadius="8"
+                                Padding="14,8"
+                                Clicked="OnAgregarProductoClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Lista de Productos Agregados -->
+                <Border
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderGray}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Grid.Column="0"
+                                Text="Productos en el Pedido"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource PrimaryDark}" />
+                            <Label
+                                Grid.Column="1"
+                                x:Name="CantidadItemsLabel"
+                                Text="0 ítems"
+                                FontSize="13"
+                                VerticalOptions="Center"
+                                TextColor="{StaticResource TextSecondary}" />
+                        </Grid>
+
+                        <Label
+                            x:Name="SinProductosLabel"
+                            Text="Aún no has agregado productos a este pedido."
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}"
+                            IsVisible="True" />
+
+                        <VerticalStackLayout
+                            x:Name="DetallesStack"
+                            Spacing="8"
+                            BindableLayout.ItemsSource="{Binding .}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:DetallePedido">
+                                    <Border
+                                        BackgroundColor="{StaticResource PageBackground}"
+                                        Stroke="{StaticResource BorderGray}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8"
+                                        Padding="10">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                <Label
+                                                    Text="{Binding Producto}"
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    TextColor="{StaticResource TextPrimary}" />
+                                                <Label
+                                                    FontSize="13"
+                                                    TextColor="{StaticResource TextSecondary}">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="Cant: " />
+                                                            <Span Text="{Binding Cantidad}" />
+                                                            <Span Text="  ×  $" />
+                                                            <Span Text="{Binding Precio, StringFormat='{0:N2}'}" />
+                                                            <Span Text="  =  " />
+                                                            <Span Text="{Binding Subtotal, StringFormat='${0:N2}'}" FontAttributes="Bold" />
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                            </VerticalStackLayout>
+
+                                            <Button
+                                                Grid.Column="1"
+                                                Text="Quitar"
+                                                FontSize="12"
+                                                Padding="10,4"
+                                                MinimumHeightRequest="34"
+                                                VerticalOptions="Center"
+                                                BackgroundColor="{StaticResource DangerLight}"
+                                                TextColor="{StaticResource Danger}"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnQuitarProductoClicked" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Barra inferior fija con Total y Guardar -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="{StaticResource White}"
+            Stroke="{StaticResource BorderGray}"
+            StrokeThickness="1"
+            Padding="16,12">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        Text="Total del Pedido"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        TextColor="{StaticResource TextPrimary}" />
+                    <Label
+                        Grid.Column="1"
+                        x:Name="TotalPedidoLabel"
+                        Text="$0.00"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,2*" ColumnSpacing="10">
+                    <Button
+                        Grid.Column="0"
+                        Text="Cancelar"
+                        BackgroundColor="{StaticResource Gray200}"
+                        TextColor="{StaticResource TextPrimary}"
+                        CornerRadius="10"
+                        HeightRequest="46"
+                        Clicked="OnCancelarClicked" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Guardar Pedido"
+                        FontAttributes="Bold"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="{StaticResource White}"
+                        CornerRadius="10"
+                        HeightRequest="46"
+                        Clicked="OnGuardarPedidoClicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

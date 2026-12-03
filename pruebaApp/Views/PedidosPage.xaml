@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="pruebaApp.Views.PedidosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:pruebaApp.Models"
+    Title="Pedidos de Ropa"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Encabezado y buscador -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}"
+            Padding="16,14,16,16"
+            Spacing="10">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        Text="Gestión de Pedidos"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource White}" />
+                    <Label
+                        x:Name="ResumenLabel"
+                        Text="0 pedidos registrados"
+                        FontSize="13"
+                        TextColor="{StaticResource Secondary}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Border
+                BackgroundColor="{StaticResource White}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 10"
+                Padding="10,2">
+                <SearchBar
+                    x:Name="BuscadorBar"
+                    Placeholder="Buscar por cliente o # pedido..."
+                    PlaceholderColor="{StaticResource TextSecondary}"
+                    TextColor="{StaticResource TextPrimary}"
+                    BackgroundColor="Transparent"
+                    TextChanged="OnBuscadorTextChanged" />
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Listado de pedidos -->
+        <CollectionView
+            x:Name="PedidosCollectionView"
+            Grid.Row="1"
+            Margin="12,12,12,0"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Padding="24"
+                    Spacing="10">
+                    <Label
+                        Text="No hay pedidos registrados"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource TextPrimary}" />
+                    <Label
+                        Text="Presiona '+ Nuevo Pedido' para registrar el primer pedido de ropa."
+                        FontSize="14"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Pedido">
+                    <Border
+                        Margin="0,0,0,12"
+                        Padding="14"
+                        BackgroundColor="{StaticResource CardBackground}"
+                        Stroke="{StaticResource BorderGray}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                CommandParameter="{Binding .}"
+                                Tapped="OnVerDetalleTapped" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10">
+                            <!-- Cabecera del pedido -->
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label
+                                        Text="{Binding Cliente}"
+                                        FontSize="17"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        LineBreakMode="TailTruncation" />
+                                    <Label
+                                        FontSize="13"
+                                        TextColor="{StaticResource TextSecondary}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Pedido #" />
+                                                <Span Text="{Binding IdPedido}" />
+                                                <Span Text="  •  " />
+                                                <Span Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+
+                                <Border
+                                    Grid.Column="1"
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="10,6"
+                                    VerticalOptions="Start">
+                                    <Label
+                                        Text="{Binding Total, StringFormat='${0:N2}'}"
+                                        FontSize="15"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource PrimaryDark}" />
+                                </Border>
+                            </Grid>
+
+                            <BoxView HeightRequest="1" Color="{StaticResource Gray100}" />
+
+                            <!-- Acciones -->
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Button
+                                    Grid.Column="0"
+                                    Text="Detalle"
+                                    FontSize="13"
+                                    Padding="8,6"
+                                    MinimumHeightRequest="38"
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    TextColor="{StaticResource PrimaryDark}"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnVerDetalleClicked" />
+
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Editar"
+                                    FontSize="13"
+                                    Padding="8,6"
+                                    MinimumHeightRequest="38"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="{StaticResource White}"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEditarClicked" />
+
+                                <Button
+                                    Grid.Column="2"
+                                    Text="Eliminar"
+                                    FontSize="13"
+                                    Padding="8,6"
+                                    MinimumHeightRequest="38"
+                                    BackgroundColor="{StaticResource DangerLight}"
+                                    TextColor="{StaticResource Danger}"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEliminarClicked" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botón inferior para crear nuevo pedido -->
+        <Border
+            Grid.Row="2"
+            BackgroundColor="{StaticResource White}"
+            Stroke="{StaticResource BorderGray}"
+            StrokeThickness="1"
+            Padding="16,12">
+            <Button
+                Text="+ Nuevo Pedido"
+                FontSize="16"
+                FontAttributes="Bold"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="{StaticResource White}"
+                CornerRadius="10"
+                HeightRequest="48"
+                Clicked="OnNuevoPedidoClicked" />
+        </Border>
+
+    </Grid>
+</ContentPage>
